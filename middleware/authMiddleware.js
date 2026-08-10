@@ -32,6 +32,10 @@ const authMiddleware = async (req , res ,next ) => {
         req.user = user
 
         next();
+
+        console.log("INCOMING AUTH HEADER:", req.headers.authorization);
+        console.log("INCOMING COOKIE",req.cookies);
+        
     }catch (error) {
         console.error("Auth Middleware error:", error );
         return res.status(500).json({ message: " Server error during authentication"});
