@@ -47,7 +47,7 @@ Their role on the platform is: ${user.role}.`;
             parts: [{ text: msg.text }]
         }));
 
-        const contexts = [
+        const contents = [
             ...formattedHistory,
             { role: "user", parts: [{ text: message }] }
         ];
