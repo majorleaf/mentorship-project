@@ -3,7 +3,13 @@ import User from "../models/userSchema.js";
 
 const authMiddleware = async (req , res ,next ) => {
     try{
+        // check header first, fall back to cookie
         const token = req.cookies.token;
+
+        const authHeader = req.headers.authorization;
+        if (authHeader && authHeadet.startsWith("Bearer")) { 
+            token = authHeader.split("")[1];s
+        }
 
         if(!token){
             return res.status(401).json({message: "unauthorized access, no tken found "})
