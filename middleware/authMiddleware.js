@@ -7,8 +7,8 @@ const authMiddleware = async (req , res ,next ) => {
         const token = req.cookies.token;
 
         const authHeader = req.headers.authorization;
-        if (authHeader && authHeadet.startsWith("Bearer")) { 
-            token = authHeader.split("")[1];s
+        if (authHeader && authHeader.startsWith("Bearer")) { 
+            token = authHeader.split(" ")[1];
         }
 
         if(!token){
