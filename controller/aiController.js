@@ -31,7 +31,7 @@ Their role on the platform is: ${user.role}.`;
         }
 
         if (user.profile && user.profile.goals && user.profile.goals.length > 0) {
-            systemInstruction += `\n Their career goals are: ${user.porfile.goals.join(", ")}.`;
+            systemInstruction += `\n Their career goals are: ${user.profile?.goals || '' }.`;
 
         }
 
