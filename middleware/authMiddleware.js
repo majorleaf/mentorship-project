@@ -4,7 +4,7 @@ import User from "../models/userSchema.js";
 const authMiddleware = async (req , res ,next ) => {
     try{
         // check header first, fall back to cookie
-        const token = req.cookies.token;
+        let token = req.cookies.token;
 
         const authHeader = req.headers.authorization;
         if (authHeader && authHeader.startsWith("Bearer")) { 
